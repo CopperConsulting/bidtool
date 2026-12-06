@@ -1,0 +1,13 @@
+# SAMPLE DATA - fictional bids written for demonstration and testing only.
+# These are NOT real solicitations. IDs, titles, agencies, dates and
+# amounts are invented examples in the style of Louisiana state bids.
+# Do not treat any row here as a live bid or a past award.
+id,title,agency,due_date,amount,category
+1000000002,Utility Flow Meters,State Transport Dept,2026-12-09,41250.00,Supplies
+1000000010,Aluminum Panels,State Transport Dept,2026-12-10,31750.00,Materials
+1000000008,Concrete Leveling Services,State Transport Dept,2026-12-10,38900.00,Services
+1000000012,Signal Mast Arms,State Transport Dept,2026-12-14,67400.00,Materials
+1000000013,Bulk De-Icing Salt,State Transport Dept,2026-12-17,58100.00,Materials
+1000000005,Medical and Hygiene Supplies,State Health Dept,2026-12-17,24600.00,Supplies
+1000000011,Aquarium Salt Mix,Wildlife & Parks Dept,2026-12-22,17300.00,Supplies
+1000000003,Harbor Workboat,Wildlife & Parks Dept,2026-12-22,91500.00,Equipment
