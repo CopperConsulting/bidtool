@@ -48,7 +48,35 @@ the network — it reads bids from a file.
   login-gated. The tool reads their bids only as rows imported into
   a bids file in the ops JSON shape; it does not log in or fetch them
 
-## Build
+## Run with Docker or Podman (default)
+
+One `Dockerfile` serves both engines — no engine-specific bits, no
+secrets or keys in the image, no network access at build or run time.
+The image contains the compiled binary plus the bundled sample
+`bids.csv` (in `/data`).
+
+```sh
+# Docker
+docker build -t bidtool .
+docker run --rm bidtool --days 7 bids.csv
+
+# Podman (same commands, same image)
+podman build -t bidtool .
+podman run --rm bidtool --days 7 bids.csv
+
+# LIVE data: mount a bids file into the container
+docker run --rm -v $(pwd)/test-data/sample-bids.json:/data/bids.json bidtool --data /data/bids.json --days 7
+podman run --rm -v $(pwd)/test-data/sample-bids.json:/data/bids.json bidtool --data /data/bids.json --days 7
+```
+
+> Image-build note: the image was **not** build-verified on this
+> machine — no Docker or Podman engine is installed here
+> (`which docker podman` finds neither). Build it on a machine with
+> an engine before claiming it works; the Dockerfile is standard
+> multi-stage gcc → slim, and the native build it runs (`make`)
+> passes with no warnings.
+
+## Build (native, alternative)
 
 ```sh
 gcc -std=c11 -Wall -Wextra -O2 -o bidtool bidtool.c
@@ -59,7 +87,7 @@ No external dependencies — C11 standard library only. Tested with
 gcc 13.3.0 on Ubuntu 24.04. Compiles with no warnings under
 `-Wall -Wextra`.
 
-## Run
+## Run (native)
 
 ```sh
 # LIVE: all bids in the sample JSON file (reference date = today)
@@ -102,13 +130,20 @@ DATA banner, 3 bids due within 7 days, exact output for keyword
 must exit non-zero), and a minimal JSON entry with only the required
 fields (must be accepted). It exits non-zero on the first mismatch.
 
-## Repository (planned, not yet pushed)
+## Repository
 
-Nothing here has been pushed anywhere. The planned future home for this
-product is its own repo in the Copper Consulting organization,
-`github.com/CopperConsulting/bidtool`. The hub repo linking all
-portfolio products is `github.com/CopperConsulting/portfolio`.
-All GitHub work uses that organization — never a personal account.
+Home for this product is its own repo in the Copper Consulting
+organization, `github.com/CopperConsulting/bidtool`. The hub repo
+linking all portfolio products is
+`github.com/CopperConsulting/portfolio`. All GitHub work uses that
+organization — never a personal account.
+
+## AI
+
+None. This tool has no AI, no model backend, and no Ollama
+integration — verified 2026-12-06 by a case-insensitive grep for
+`ollama`, `11434`, and `localhost` over the whole tree (no matches).
+It reads bids from a file and prints them; nothing else.
 
 ## Sample data
 
@@ -126,4 +161,6 @@ past awards.
 | `bids.csv` | Bundled sample bids (labeled sample data) |
 | `test.sh` | Test suite (build + 11 checks) |
 | `Makefile` | `make`, `make test`, `make clean` |
+| `Dockerfile` | Multi-stage container build (gcc → slim); serves Docker and Podman |
+| `.dockerignore` | Keeps the built binary out of the container build context |
 | `PROOF.md` | Actual terminal output of the compile, test, and demo runs |

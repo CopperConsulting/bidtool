@@ -139,3 +139,34 @@ bidtool: '/tmp/bad.json': entry 0: expected an object key string
 A case-insensitive grep for the owner's first and last name over the
 product directory returned no matches; the owner's personal name appears
 nowhere in any file.
+
+## 10. Container sweep (2026-12-06)
+
+Standing owner rules checked, container files added.
+
+**Rule 1 — no Ollama default.** This tool has no AI at all. A
+case-insensitive grep over the whole tree for `ollama`, `11434`, and
+`localhost` returned no matches. Result: **none** — nothing changed
+on this rule.
+
+**Rule 2 — Docker or Podman by default.** Added `Dockerfile`
+(multi-stage: `gcc:13-bookworm` build stage running `make`, minimal
+`debian:bookworm-slim` final image with the binary at
+`/usr/local/bin/bidtool` and the bundled `bids.csv` in `/data`) and
+`.dockerignore` (keeps the built binary out of the build context).
+The same file serves both engines. README now documents container
+commands first (Docker and Podman build/run, including the basic
+in-container command `bidtool --days 7 bids.csv` and a live-data
+volume-mount example), native toolchain install second. No secrets
+or keys in any file or in the image. No compose file (single-binary
+CLI).
+
+**Native verification (re-run 2026-12-06, after the sweep):**
+`make` — exit code 0, no warnings. `make test` — exit code 0,
+all 11 checks passed (`ALL TESTS PASSED`).
+
+**Image-build verification: NOT VERIFIED.** `which docker podman`
+finds neither engine on this machine (exit code 1), and no engine
+was installed. The image has not been built anywhere; do not claim
+it works until it is built and run on a machine with Docker or
+Podman.
