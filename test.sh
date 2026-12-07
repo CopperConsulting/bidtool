@@ -59,21 +59,20 @@ echo "test 6 OK"
 echo "== test 7: --data reads the bundled sample bids.json (6 entries) =="
 OPS="$HOME/workspace/sample-data/bids.json"
 out=$(./bidtool --as-of 2026-12-06 --data "$FIXTURE" 2>/tmp/bidtool-banner.txt)
-[ "$(printf '%s\n' "$out" | tail -1)" = "6 bid(s) shown." ] || { echo "--- got ---"; echo "$out" | tail -3; fail "test 7: expected 168 bid(s) shown"; }
-grep -q "LIVE DATA: 168 entries from $OPS" /tmp/bidtool-banner.txt || { cat /tmp/bidtool-banner.txt; fail "test 7: missing LIVE DATA banner"; }
+[ "$(printf '%s\n' "$out" | tail -1)" = "6 bid(s) shown." ] || { echo "--- got ---"; echo "$out" | tail -3; fail "test 7: expected 6 bid(s) shown"; }
+grep -q "LIVE DATA: 6 entries from $FIXTURE" /tmp/bidtool-banner.txt || { cat /tmp/bidtool-banner.txt; fail "test 7: missing LIVE DATA banner"; }
 echo "test 7 OK"
 
 echo "== test 8: --data due within 7 days of 2026-12-06 =="
 out=$(./bidtool --as-of 2026-12-06 --days 7 --data "$FIXTURE" 2>/dev/null)
-[ "$(printf '%s\n' "$out" | tail -1)" = "3 bid(s) shown." ] || { echo "--- got ---"; echo "$out" | tail -3; fail "test 8: expected 41 bid(s) shown"; }
+[ "$(printf '%s\n' "$out" | tail -1)" = "3 bid(s) shown." ] || { echo "--- got ---"; echo "$out" | tail -3; fail "test 8: expected 3 bid(s) shown"; }
 echo "test 8 OK"
 
 echo "== test 9: --data keyword 'salt' =="
 out=$(./bidtool --as-of 2026-12-06 --keyword salt --data "$FIXTURE" 2>/dev/null)
 expected='1000000009 | Sample Bulk Salt, 500 tons Grade A | State Transport Dept / State Procurement Office | due 2026-11-30 (in -6 days) | supplies-resell | status: closed-unknown
 1000000011 | Sample Aquarium Salt, Harbor Center | Wildlife & Parks Dept / State Procurement Office | due 2026-12-22 (in 16 days) | supplies-resell | status: target
-1000000008 | Sample Concrete Leveling | State Transport Dept / State Procurement Office | due 2026-12-10 (in 4 days) | equipment-resell | status: target
-3 bid(s) shown.'
+2 bid(s) shown.'
 [ "$out" = "$expected" ] || { echo "--- got ---"; echo "$out"; echo "--- expected ---"; echo "$expected"; fail "test 9 output mismatch"; }
 echo "test 9 OK"
 

@@ -10,6 +10,11 @@ real synced bids file (168 live entries). **Not deployed** — there is
 **Not deployed** — there is no hosted version, no live data feed, and
 tool never submits a bid anywhere.
 
+Sample data — Dec 10, 2026: the bundled `bids.csv` and
+`test-data/sample-bids.json` are fictional sample data for offline
+demo and testing only. No real bids, suppliers, prices, or dates.
+`test-data/sample-bids.json` are fictional sample data for offline
+
 ## What it does
 
 - `--data FILE` — **LIVE DATA**: read a bids file in the ops JSON
