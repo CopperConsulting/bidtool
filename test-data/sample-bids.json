@@ -1,0 +1,62 @@
+[
+  {
+    "agency": "State Transport Dept / State Procurement Office",
+    "due": "2026-11-30T10:00:00-06:00",
+    "file": "bids/1000000009-sample-bulk-salt/README.md",
+    "id": "1000000009",
+    "kind": "supplies-resell",
+    "notes": "Sample note.",
+    "status": "closed-unknown",
+    "title": "Sample Bulk Salt, 500 tons Grade A"
+  },
+  {
+    "agency": "State Transport Dept / State Procurement Office",
+    "due": "2026-12-09T10:00:00-06:00",
+    "file": "bids/1000000002-sample-meters/README.md",
+    "id": "1000000002",
+    "kind": "equipment-resell",
+    "notes": "Sample note.",
+    "status": "target",
+    "title": "Sample Flow Meters"
+  },
+  {
+    "agency": "State Transport Dept / State Procurement Office",
+    "due": "2026-12-10T10:00:00-06:00",
+    "file": "bids/1000000008-sample-leveling/README.md",
+    "id": "1000000008",
+    "kind": "equipment-resell",
+    "notes": "Sample note.",
+    "status": "target",
+    "title": "Sample Concrete Leveling"
+  },
+  {
+    "agency": "State Transport Dept / State Procurement Office",
+    "due": "2026-12-10T10:00:00-06:00",
+    "file": "bids/1000000010-sample-aluminum/README.md",
+    "id": "1000000010",
+    "kind": "supplies-resell",
+    "notes": "Sample note.",
+    "status": "target",
+    "title": "Sample Aluminum Panels"
+  },
+  {
+    "agency": "State Health Dept / State Procurement Office",
+    "due": "2026-12-17T10:00:00-06:00",
+    "file": "bids/1000000005-sample-medical/README.md",
+    "id": "1000000005",
+    "kind": "supplies-resell",
+    "notes": "Sample note.",
+    "status": "open",
+    "title": "Sample Medical Supplies"
+  },
+  {
+    "agency": "Wildlife & Parks Dept / State Procurement Office",
+    "due": "2026-12-22T10:00:00-06:00",
+    "file": "bids/1000000011-sample-aquarium-salt/README.md",
+    "id": "1000000011",
+    "kind": "supplies-resell",
+    "notes": "Sample note.",
+    "status": "target",
+    "title": "Sample Aquarium Salt, Harbor Center"
+  }
+]

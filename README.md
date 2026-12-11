@@ -6,14 +6,13 @@ the ones due within N days and/or matching a keyword.
 Business tool first, portfolio piece second.
 
 Status: built and tested locally on 2026-12-06, and proven against
-real synced bids file (168 live entries). **Not deployed** — there is
+bundled sample data (8 sample CSV rows plus 6 sample JSON entries).
 **Not deployed** — there is no hosted version, no live data feed, and
-tool never submits a bid anywhere.
+no claim of past use. The tool never submits a bid anywhere.
 
 Sample data — Dec 10, 2026: the bundled `bids.csv` and
 `test-data/sample-bids.json` are fictional sample data for offline
 demo and testing only. No real bids, suppliers, prices, or dates.
-`test-data/sample-bids.json` are fictional sample data for offline
 
 ## What it does
 
@@ -37,7 +36,7 @@ demo and testing only. No real bids, suppliers, prices, or dates.
 - Prints one line per matching bid plus a `N bid(s) shown.` summary.
   Live entries show kind and ops status instead of an amount (the
   ops file carries no amount):
-  `1000000008 | Sample Concrete Leveling | State Transport Dept / State Procurement Office | due 2026-12-10 (in 4 days) | equipment-resell | status: target`
+  `1000000009 | Sample Bulk Salt, 500 tons Grade A | State Transport Dept / State Procurement Office | due 2026-11-30 (in -6 days) | supplies-resell | status: closed-unknown`
 - Exits non-zero with an error message on a missing file, a malformed
   row or JSON entry (wrong field count, bad date, bad amount, missing
   required field), or a bad option.
@@ -49,9 +48,11 @@ the network — it reads bids from a file.
 
 - **LaPAC** — public, no login. LaPAC listings can be imported into
   a bids file in the ops JSON shape, so `--data` on that file is
+  live-capable for LaPAC.
 - **BidNet Direct, BidExpress, Source Louisiana / SupplierOne** —
   login-gated. The tool reads their bids only as rows imported into
   a bids file in the ops JSON shape; it does not log in or fetch them
+  directly.
 
 ## Run with Docker or Podman (default)
 
@@ -164,6 +165,7 @@ past awards.
 | --- | --- |
 | `bidtool.c` | The tool (single C11 source file) |
 | `bids.csv` | Bundled sample bids (labeled sample data) |
+| `test-data/sample-bids.json` | Bundled sample bids in the ops JSON shape (for `--data` demos and tests) |
 | `test.sh` | Test suite (build + 11 checks) |
 | `Makefile` | `make`, `make test`, `make clean` |
 | `Dockerfile` | Multi-stage container build (gcc → slim); serves Docker and Podman |

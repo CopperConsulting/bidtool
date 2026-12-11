@@ -57,7 +57,7 @@ rm -f /tmp/bidtool-bad.csv
 echo "test 6 OK"
 
 echo "== test 7: --data reads the bundled sample bids.json (6 entries) =="
-OPS="$HOME/workspace/sample-data/bids.json"
+FIXTURE="test-data/sample-bids.json"
 out=$(./bidtool --as-of 2026-12-06 --data "$FIXTURE" 2>/tmp/bidtool-banner.txt)
 [ "$(printf '%s\n' "$out" | tail -1)" = "6 bid(s) shown." ] || { echo "--- got ---"; echo "$out" | tail -3; fail "test 7: expected 6 bid(s) shown"; }
 grep -q "LIVE DATA: 6 entries from $FIXTURE" /tmp/bidtool-banner.txt || { cat /tmp/bidtool-banner.txt; fail "test 7: missing LIVE DATA banner"; }

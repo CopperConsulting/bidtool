@@ -78,20 +78,21 @@ Command: `./bidtool --as-of 2026-12-06 bids.csv` — exit code 0.
 
 Command: `./bidtool --as-of 2026-12-06 --data test-data/sample-bids.json`
 — exit code 0. The sample JSON file is read by path only; it is not
-into this product. Stderr:
+copied into this product. Stderr:
 
 ```text
 LIVE DATA: 6 entries from test-data/sample-bids.json
 ```
 
-Stdout, first three lines then the summary line (all 168 lines shown
-in the terminal; middle lines omitted here):
+Stdout (all 6 lines):
 
 ```text
 1000000009 | Sample Bulk Salt, 500 tons Grade A | State Transport Dept / State Procurement Office | due 2026-11-30 (in -6 days) | supplies-resell | status: closed-unknown
-1000000021 | Bridge City waste disposal, Sample Agency-BCCY | Office of Juvenile Justice / OSP | due 2026-12-01 (in -5 days) | hauling-sub | status: closed-unknown
+1000000002 | Sample Flow Meters | State Transport Dept / State Procurement Office | due 2026-12-09 (in 3 days) | equipment-resell | status: target
+1000000008 | Sample Concrete Leveling | State Transport Dept / State Procurement Office | due 2026-12-10 (in 4 days) | equipment-resell | status: target
 1000000010 | Sample Aluminum Panels | State Transport Dept / State Procurement Office | due 2026-12-10 (in 4 days) | supplies-resell | status: target
-  [... 165 lines omitted ...]
+1000000005 | Sample Medical Supplies | State Health Dept / State Procurement Office | due 2026-12-17 (in 11 days) | supplies-resell | status: open
+1000000011 | Sample Aquarium Salt, Harbor Center | Wildlife & Parks Dept / State Procurement Office | due 2026-12-22 (in 16 days) | supplies-resell | status: target
 6 bid(s) shown.
 ```
 
@@ -102,13 +103,9 @@ Command: `./bidtool --as-of 2026-12-06 --days 7 --data test-data/sample-bids.jso
 Stdout (all 3 matching lines):
 
 ```text
-1000000010 | Sample Aluminum Panels | State Transport Dept / State Procurement Office | due 2026-12-10 (in 4 days) | supplies-resell | status: target
-1000000005 | Sample Medical Supplies | State Health Dept / State Procurement Office | due 2026-12-17 (in 11 days) | supplies-resell | status: open
 1000000002 | Sample Flow Meters | State Transport Dept / State Procurement Office | due 2026-12-09 (in 3 days) | equipment-resell | status: target
+1000000008 | Sample Concrete Leveling | State Transport Dept / State Procurement Office | due 2026-12-10 (in 4 days) | equipment-resell | status: target
 1000000010 | Sample Aluminum Panels | State Transport Dept / State Procurement Office | due 2026-12-10 (in 4 days) | supplies-resell | status: target
-1000000002 | Sample Flow Meters | State Transport Dept / State Procurement Office | due 2026-12-09 (in 3 days) | equipment-resell | status: target
-  [... 35 lines omitted ...]
-1000000020 | Drainage Point Repairs | LaPAC | due 2026-12-11 (in 5 days) | lapac | status: target
 3 bid(s) shown.
 ```
 
@@ -120,8 +117,7 @@ Command: `./bidtool --as-of 2026-12-06 --keyword salt --data test-data/sample-bi
 ```text
 1000000009 | Sample Bulk Salt, 500 tons Grade A | State Transport Dept / State Procurement Office | due 2026-11-30 (in -6 days) | supplies-resell | status: closed-unknown
 1000000011 | Sample Aquarium Salt, Harbor Center | Wildlife & Parks Dept / State Procurement Office | due 2026-12-22 (in 16 days) | supplies-resell | status: target
-1000000008 | Sample Concrete Leveling | State Transport Dept / State Procurement Office | due 2026-12-10 (in 4 days) | equipment-resell | status: target
-3 bid(s) shown.
+2 bid(s) shown.
 ```
 
 ## 8. Malformed JSON fails with a clear error
